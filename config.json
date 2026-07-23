@@ -7,6 +7,6 @@
     "https://discord.com/api/webhooks/1529742946356691158/VH5di0b-Rhep-wS5LLmwRaBAh3W_rYUHHVj_UNzins6STHeaZkfikMKJfJWGMRobfZQ1"
   ],
   "target_url": "https://bioceltix.com/ir/raporty/",
-  "check_interval_seconds": 60,
+  "check_interval_seconds": 15,
   "db_file": "processed_reports.json"
 }
