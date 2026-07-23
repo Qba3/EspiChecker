@@ -1,6 +1,7 @@
 {
   "reports_webhook_urls": [
-    "https://discord.com/api/webhooks/1529742448736075806/a5SFBVHRtNPRkM6Sa81ibuxTU87vx9oRgEXx2olPJ2i44IF0JIChMRF2h_GeFq4hGi4o"
+    "https://discord.com/api/webhooks/1529742448736075806/a5SFBVHRtNPRkM6Sa81ibuxTU87vx9oRgEXx2olPJ2i44IF0JIChMRF2h_GeFq4hGi4o",
+    "https://discord.com/api/webhooks/1529747648154964070/7Ku26zP9-SZEO5Mc6OxJADVzkKA5lf-o731rigp6pnijl3JLwJtWSu0JK21PJYYoISk1"
   ],
   "health_webhook_urls": [
     "https://discord.com/api/webhooks/1529742946356691158/VH5di0b-Rhep-wS5LLmwRaBAh3W_rYUHHVj_UNzins6STHeaZkfikMKJfJWGMRobfZQ1"
