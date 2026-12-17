@@ -11,6 +11,8 @@ import (
 	"time"
 )
 
+const historicalReportMaxAge = 30 * time.Minute
+
 func main() {
 	cfg, err := config.Load("config.json")
 	if err != nil {
@@ -49,6 +51,7 @@ func main() {
 	}
 
 	run := func() {
+		now := time.Now()
 		success := true
 		changed := false
 
@@ -82,6 +85,21 @@ func main() {
 					}
 					processed[key] = saved
 					changed = true
+				}
+
+				if isHistoricalReport(report, now, historicalReportMaxAge) {
+					log.Printf(
+						"[%s] skipping historical report older than %s: %s",
+						report.Company,
+						historicalReportMaxAge,
+						report.Title,
+					)
+
+					saved.Sent = true
+					processed[key] = saved
+					changed = true
+
+					continue
 				}
 
 				log.Printf("[%s] sending report: %s", report.Company, report.Title)
@@ -119,4 +137,12 @@ func main() {
 	for range ticker.C {
 		run()
 	}
+}
+
+func isHistoricalReport(report model.Report, now time.Time, maxAge time.Duration) bool {
+	if report.PublishedAt.IsZero() {
+		return false
+	}
+
+	return now.Sub(report.PublishedAt) > maxAge
 }
